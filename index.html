@@ -114,6 +114,54 @@
 
         </div>
 
+        <!-- Student register and daily attendance -->
+        <div class="student-overview">
+
+          <section class="card enrolled-card" aria-labelledby="enrolled-students-title">
+            <div class="card-header">
+              <div>
+                <span class="card-title" id="enrolled-students-title">All enrolled students</span>
+                <p class="card-subtitle">342 students enrolled for the current term</p>
+              </div>
+              <button class="card-action" type="button">View student directory</button>
+            </div>
+            <div class="enrollment-summary">
+              <div><strong>342</strong><span>Total enrolled</span></div>
+              <div><strong>12</strong><span>New this term</span></div>
+              <div><strong>6</strong><span>Year groups</span></div>
+            </div>
+            <div class="enrolled-list" id="enrolled-list"></div>
+          </section>
+
+          <section class="card daily-attendance-card" aria-labelledby="daily-attendance-title">
+            <div class="card-header">
+              <div>
+                <span class="card-title" id="daily-attendance-title">Today's attendance</span>
+                <p class="card-subtitle">Last updated at 8:45 AM</p>
+              </div>
+              <button class="card-action" type="button">Mark attendance</button>
+            </div>
+            <div class="attendance-totals">
+              <div class="attendance-total present-total"><strong>318</strong><span>Present</span></div>
+              <div class="attendance-total absent-total"><strong>24</strong><span>Absent</span></div>
+            </div>
+            <div class="attendance-progress" aria-label="93 percent of students are present">
+              <span class="attendance-progress-fill"></span>
+            </div>
+            <div class="attendance-student-groups">
+              <div>
+                <div class="attendance-group-title"><span class="status-dot present-dot"></span>Present students</div>
+                <div class="attendance-student-list" id="present-student-list"></div>
+              </div>
+              <div>
+                <div class="attendance-group-title"><span class="status-dot absent-dot"></span>Absent students</div>
+                <div class="attendance-student-list" id="absent-student-list"></div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
         <!-- Bottom row -->
         <div class="bottom-grid">
 

@@ -164,3 +164,46 @@ document.getElementById('post-btn').addEventListener('click', () => {
   announcements.unshift({ tag: 'info', label: 'Info', title, sub });
   renderAnnouncements();
 });
+
+/* ------------------------ Enrolled students and attendance ------------------------ */
+const enrolledStudents = [
+  ...students,
+  { initials: 'AB', name: 'Adaobi Bello', cls: 'Year 6A', status: 'present', bg: '#E6F1FB', fg: '#185FA5' },
+  { initials: 'JO', name: 'Joshua Okeke', cls: 'Year 2A', status: 'absent', bg: '#FAEEDA', fg: '#854F0B' },
+];
+
+const enrolledListEl = document.getElementById('enrolled-list');
+const presentStudentListEl = document.getElementById('present-student-list');
+const absentStudentListEl = document.getElementById('absent-student-list');
+
+function studentAvatar(student) {
+  return `<div class="s-avatar" style="background:${student.bg};color:${student.fg}">${student.initials}</div>`;
+}
+
+enrolledStudents.slice(0, 5).forEach(student => {
+  enrolledListEl.innerHTML += `
+    <div class="enrolled-student">
+      ${studentAvatar(student)}
+      <div class="enrolled-student-meta">
+        <div class="s-name">${student.name}</div>
+        <div class="s-class">${student.cls}</div>
+      </div>
+      <span class="enrolled-student-year">Enrolled</span>
+    </div>`;
+});
+
+function renderAttendanceStudents(container, list) {
+  list.forEach(student => {
+    container.innerHTML += `
+      <div class="attendance-student">
+        ${studentAvatar(student)}
+        <div class="attendance-student-meta">
+          <div class="s-name">${student.name}</div>
+          <div class="s-class">${student.cls}</div>
+        </div>
+      </div>`;
+  });
+}
+
+renderAttendanceStudents(presentStudentListEl, enrolledStudents.filter(s => s.status === 'present').slice(0, 3));
+renderAttendanceStudents(absentStudentListEl, enrolledStudents.filter(s => s.status === 'absent').slice(0, 3));

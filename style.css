@@ -334,6 +334,145 @@ body {
   gap: 1rem;
 }
 
+/* -- Student overview -- */
+
+.student-overview {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-subtitle {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.enrollment-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.enrollment-summary div,
+.attendance-total {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 9px 10px;
+}
+
+.enrollment-summary strong,
+.attendance-total strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.enrollment-summary span,
+.attendance-total span {
+  display: block;
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.enrolled-list,
+.attendance-student-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.enrolled-student,
+.attendance-student {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 0;
+  border-top: 0.5px solid var(--border-light);
+}
+
+.enrolled-student:first-child,
+.attendance-student:first-child {
+  border-top: 0;
+}
+
+.enrolled-student-meta,
+.attendance-student-meta {
+  min-width: 0;
+}
+
+.enrolled-student-meta .s-name,
+.attendance-student-meta .s-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.enrolled-student-year {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.attendance-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.present-total { border-left: 3px solid #3B6D11; }
+.absent-total { border-left: 3px solid #993C1D; }
+
+.attendance-progress {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #FAECE7;
+  margin: 12px 0 14px;
+}
+
+.attendance-progress-fill {
+  display: block;
+  height: 100%;
+  width: 93%;
+  background: #3B6D11;
+  border-radius: inherit;
+}
+
+.attendance-student-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.attendance-group-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.present-dot { background: #3B6D11; }
+.absent-dot { background: #993C1D; }
+
+.attendance-student .s-avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 10px;
+}
+
 
 /* ── Attendance bars ── */
 
@@ -547,23 +686,124 @@ body {
 
 /* ── Responsive ── */
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
+  .sidebar {
+    width: 200px;
+    min-width: 200px;
+  }
+
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .mid-grid,
-  .bottom-grid {
-    grid-template-columns: 1fr;
+  .content {
+    padding: 1.25rem;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 960px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mid-grid,
+  .bottom-grid,
+  .student-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .topbar-right {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .topbar-right .btn {
+    flex: 1 1 140px;
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 720px) {
   .sidebar {
     display: none;
   }
 
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .shell {
+    flex-direction: column;
+  }
+
+  .main {
+    min-height: 100vh;
+  }
+
+  .topbar {
+    justify-content: space-between;
+  }
+
+  .topbar-title,
+  .topbar-date {
+    width: 100%;
+  }
+
+  .att-row,
+  .student-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .att-class,
+  .att-pct {
+    width: auto;
+  }
+
+  .timetable {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-student-groups {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    padding: 0.9rem 1rem;
+  }
+
+  .card-header {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .card-action {
+    width: 100%;
+    text-align: left;
+  }
+
+  .topbar-right .btn {
+    width: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar-right {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .nav-item {
+    font-size: 12px;
+    padding: 8px 10px;
   }
 }
